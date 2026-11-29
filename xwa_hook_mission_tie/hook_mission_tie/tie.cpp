@@ -112,6 +112,7 @@ public:
 		this->TargetCraftKeyMethod = GetFileKeyValueInt(lines, "TargetCraftKeyMethod", 0);
 		this->TargetCraftKeySelectOnlyNotInspected = GetFileKeyValueInt(lines, "TargetCraftKeySelectOnlyNotInspected", 0) != 0;
 		this->CanShootThroughtShieldOnHardDifficulty = GetFileKeyValueInt(lines, "CanShootThroughtShieldOnHardDifficulty", 0) != 0;
+		this->SkipWithdrawMessages = GetFileKeyValueInt(lines, "SkipWithdrawMessages", -1);
 	}
 
 	bool IsWarheadCollisionDamagesEnabled;
@@ -119,6 +120,7 @@ public:
 	int TargetCraftKeyMethod;
 	bool TargetCraftKeySelectOnlyNotInspected;
 	bool CanShootThroughtShieldOnHardDifficulty;
+	int SkipWithdrawMessages;
 };
 
 Config g_config;
@@ -139,6 +141,12 @@ public:
 	{
 		this->UpdateIfChanged();
 		return this->_isRedAlertEnabled;
+	}
+
+	bool SkipWithdrawMessages()
+	{
+		this->UpdateIfChanged();
+		return this->_skipWithdrawMessages;
 	}
 
 	bool SkipHyperspacedMessages()
@@ -287,6 +295,11 @@ private:
 			_missionLines = lines;
 
 			this->_isRedAlertEnabled = GetFileKeyValueInt(lines, "IsRedAlertEnabled", this->GetDefaultReadAlertEnabled()) != 0;
+			this->_skipWithdrawMessages = GetFileKeyValueInt(lines, "SkipWithdrawMessages", 0) != 0;
+			if (g_config.SkipWithdrawMessages != -1)
+			{
+				this->_skipWithdrawMessages = g_config.SkipWithdrawMessages != 0;
+			}
 			this->_skipHyperspacedMessages = GetFileKeyValueInt(lines, "SkipHyperspacedMessages", this->GetDefaultSkipHyperspacedMessages()) != 0;
 			this->_skipObjectsMessagesIff = GetFileKeyValueInt(lines, "SkipObjectsMessagesIff", this->GetDefaultSkipObjectsMessagesIff());
 			this->_forcePlayerInTurret = GetFileKeyValueInt(lines, "ForcePlayerInTurret", this->GetDefaultForcePlayerInTurret()) != 0;
@@ -388,6 +401,7 @@ private:
 
 	std::vector<std::string> _missionLines;
 	bool _isRedAlertEnabled;
+	bool _skipWithdrawMessages;
 	bool _skipHyperspacedMessages;
 	int _skipObjectsMessagesIff;
 	bool _forcePlayerInTurret;
@@ -2532,6 +2546,43 @@ int MissionIdRedAlertHook(int* params)
 	if (!isRedAlertEnabled)
 	{
 		params[Params_ReturnAddress] = 0x0045C381;
+	}
+
+	return 0;
+}
+
+int MissionIdSkipWithdrawSpeaksHook(int* params)
+{
+	const auto SpeakTacticalOfficerEvent = (int(*)(int, int, int, int))0x0043F390;
+
+	const int A4 = params[0];
+	const int A8 = params[1];
+	const int AC = params[2];
+	const int A10 = params[3];
+
+	bool skipWithdrawMessages = g_missionConfig.SkipWithdrawMessages();
+
+	if (!skipWithdrawMessages)
+	{
+		SpeakTacticalOfficerEvent(A4, A8, AC, A10);
+	}
+
+	return 0;
+}
+
+
+int MissionIdSkipWithdrawMessagesHook(int* params)
+{
+	const auto ShowMessage = (void(*)(int, int))0x00497D40;
+
+	const int A4 = params[0];
+	const int A8 = params[1];
+
+	bool skipWithdrawMessages = g_missionConfig.SkipWithdrawMessages();
+
+	if (!skipWithdrawMessages)
+	{
+		ShowMessage(A4, A8);
 	}
 
 	return 0;

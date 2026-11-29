@@ -18,6 +18,8 @@ int StatsProfiles_HasHyperdrive_Hook(int* params);
 
 int MissionIdRedAlertFilterHook(int* params);
 int MissionIdRedAlertHook(int* params);
+int MissionIdSkipWithdrawSpeaksHook(int* params);
+int MissionIdSkipWithdrawMessagesHook(int* params);
 int MissionIdSkipHyperspacedMessagesHook(int* params);
 int MissionIdSkipEnteringAreaMessagesHook(int* params);
 int MissionIdSkipObjectsMessagesIffHook(int* params);

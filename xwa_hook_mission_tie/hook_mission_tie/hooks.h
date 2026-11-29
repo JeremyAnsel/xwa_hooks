@@ -38,6 +38,8 @@ static const HookFunction g_hookFunctions[] =
 	{ 0x4BDE11, StatsProfiles_HasHyperdrive_Hook },
 	{ 0x45C2E9, MissionIdRedAlertFilterHook },
 	{ 0x45C35E, MissionIdRedAlertHook },
+	{ 0x4BBBD8, MissionIdSkipWithdrawSpeaksHook },
+	{ 0x4BBC8D, MissionIdSkipWithdrawMessagesHook },
 	{ 0x498D33, MissionIdSkipHyperspacedMessagesHook },
 	{ 0x498C7F, MissionIdSkipEnteringAreaMessagesHook },
 	{ 0x498CD0, MissionIdSkipEnteringAreaMessagesHook },
@@ -143,6 +145,8 @@ static const HookPatchItem g_missionIdsCheckPatch[] =
 {
 	{ 0x05B6E4, "668B01663D8700", "E837C814009090" },
 	{ 0x05B759, "83FE147523", "E8C2C71400" },
+	{ 0x0BAFD3, "E8B837F8FF", "E848CF0E00" },
+	{ 0x0BB088, "E8B3C0FDFF", "E893CE0E00" },
 	{ 0x09812A, "83F9318B4C24107522", "8B4C2410E8EDFD1000" },
 	{ 0x09807A, "E8C1F0FFFF", "E8A1FE1000" },
 	{ 0x0980CB, "E870F0FFFF", "E850FE1000" },
