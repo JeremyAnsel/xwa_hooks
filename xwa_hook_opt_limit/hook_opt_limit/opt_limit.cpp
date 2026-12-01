@@ -1381,6 +1381,12 @@ int L004F22B0_EngineGlowIsDisabledHook(int* params)
 
 	if (skipEngine)
 	{
+		// 0x004F2E31 skips XWA's reloads at 0x004F2E1E: at this point ECX holds the mobile
+		// object, EBP = EBX * 3 and EDX = 0. Restore the loop's registers, or the loop goes on
+		// with a pointer as the engine index (a crash when it's above 2 GB) or ends early.
+		params[Params_ECX] = params[4]; // engine index
+		params[Params_EDX] = params[7]; // engine count
+		params[Params_EBP] = params[8]; // craft offset
 		params[Params_ReturnAddress] = 0x004F2E31;
 	}
 
