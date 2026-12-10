@@ -121,6 +121,7 @@ At offset 176E88, replace E89341FEFF with E893100300.
 At offset 1840C8, replace E8536FFDFF with E8533E0200.
 At offset 176C44, replace E827A5FBFF with E8D7120300.
 At offset 176ECD, replace E89EA2FBFF with E84E100300.
+At offset 15F236, replace E8E5BDFFFF with E8E58C0400.
 
 # To call the hook that defines emails
 At offset 1285F6, replace B801000000 with E835F90700.

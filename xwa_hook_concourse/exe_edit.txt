@@ -510,6 +510,12 @@ E89EA2FBFF              call 00531D70
 
 E84E100300              call 005A8B20, 005A8B20 - 00577AD2 = 0003104E
 
+// L0055FDE0 - Cutscene_PlayForCurrentMissionPhase
+:0055FE36 - 0x15F236
+E8E5BDFFFF              call 0055BC20
+
+E8E58C0400              call 005A8B20, 005A8B20 - 0055FE3B = 00048CE5
+
 ===============================================================================
 
 ; Unlimited emails

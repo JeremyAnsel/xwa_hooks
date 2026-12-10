@@ -3293,6 +3293,19 @@ int LoadPerMissionMovieAfterBackgroundHook(int* params)
 	return 0;
 }
 
+int PlayForCurrentMissionPhaseHook(int* params)
+{
+	const char* A4 = (const char*)params[0];
+	const int A8 = params[1];
+
+	const auto XwaPlayMovie = (int(*)(const char*, int))0x0055BC20;
+
+	XwaPlayMovie(A4, A8);
+
+	params[Params_EAX] = 1;
+	return 0;
+}
+
 std::vector<unsigned char> g_emailsStatus;
 
 void UpdateEmailsStatusPointers()

@@ -78,6 +78,7 @@ static const HookFunction g_hookFunctions[] =
 	{ 0x584CCD, PlayPerMissionMovieHook },
 	{ 0x577849, LoadPerMissionMovieBeforeBackgroundHook },
 	{ 0x577AD2, LoadPerMissionMovieAfterBackgroundHook },
+	{ 0x55FE3B, PlayForCurrentMissionPhaseHook },
 	{ 0x5291FB, WritePilotHook },
 	{ 0x529935, ReadPilotHook },
 	{ 0x528D20, CreatePilotHook },
@@ -324,6 +325,7 @@ static const HookPatchItem g_perMissionMoviesPatch[] =
 	{ 0x1840C8, "E8536FFDFF", "E8533E0200" },
 	{ 0x176C44, "E827A5FBFF", "E8D7120300" },
 	{ 0x176ECD, "E89EA2FBFF", "E84E100300" },
+	{ 0x15F236, "E8E5BDFFFF", "E8E58C0400" },
 };
 
 static const HookPatchItem g_emailsPatch[] =

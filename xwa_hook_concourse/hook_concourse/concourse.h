@@ -32,6 +32,7 @@ int BattlesMissionsImagesCountHook(int* params);
 int PlayPerMissionMovieHook(int* params);
 int LoadPerMissionMovieBeforeBackgroundHook(int* params);
 int LoadPerMissionMovieAfterBackgroundHook(int* params);
+int PlayForCurrentMissionPhaseHook(int* params);
 int WritePilotHook(int* params);
 int ReadPilotHook(int* params);
 int CreatePilotHook(int* params);
