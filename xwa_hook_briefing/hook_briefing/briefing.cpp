@@ -1104,6 +1104,16 @@ int DebriefingGameStateUpdate(int A4)
 		XwaOffScreenSurfaceUnlock(0x01);
 
 		g_custom_briefing_answer.clear();
+
+		const auto Music_SetState = (int(*)(int))0x0049AA40;
+		if (s_missionState != 0)
+		{
+			Music_SetState(0x500);
+		}
+		else
+		{
+			Music_SetState(0x4EC);
+		}
 	}
 
 	XwaFrontResDrawCurrentImage("background", 0, 0);
