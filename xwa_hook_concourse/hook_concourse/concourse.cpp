@@ -6242,7 +6242,7 @@ int L00557B10Hook(int* params)
 
 			for (int ebx = 0; ebx < esp18; ebx++)
 			{
-				char c = esp58[ebx];
+				unsigned char c = (unsigned char)esp58[ebx];
 				IDWriteTextLayout* textLayout = nullptr;
 
 				if (layouts[c])
@@ -6252,7 +6252,7 @@ int L00557B10Hook(int* params)
 				else
 				{
 					char text[2];
-					text[0] = c;
+					text[0] = (char)c;
 					text[1] = 0;
 					std::wstring wtext = string_towstring(text);
 
